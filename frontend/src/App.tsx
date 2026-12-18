@@ -5,13 +5,13 @@ import { SearchBar } from '@/components/SearchBar';
 import { ScopeDropdown } from '@/components/ScopeDropdown';
 import { FolderGit2 } from 'lucide-react';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
-import type { WorkflowStatus } from './types/workflow';
+import { matchesStatusFilter, type StatusFilter } from '@/config/statusGroups';
 import { useMemo, useState } from 'react';
 import { Header } from './components/Header';
 
 function App() {
   const { workflows, loading, error, lastUpdated } = useWorkflowData();
-  const [activeFilter, setActiveFilter] = useState<'all' | WorkflowStatus>('all');
+  const [activeFilter, setActiveFilter] = useState<StatusFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
   const [project, setProject] = useState<string | null>(null);
@@ -38,10 +38,7 @@ function App() {
   }, [workflows, project, searchQuery]);
 
   const filteredWorkflows = useMemo(
-    () =>
-      activeFilter === 'all'
-        ? scopedWorkflows
-        : scopedWorkflows.filter((wf) => wf.status === activeFilter),
+    () => scopedWorkflows.filter((wf) => matchesStatusFilter(wf.status, activeFilter)),
     [scopedWorkflows, activeFilter]
   );
 

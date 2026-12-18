@@ -1,25 +1,14 @@
-import { Circle, type LucideIcon } from 'lucide-react';
-import type { WorkflowStatus, WorkflowSummary } from '@/types/workflow';
-import { getStatusConfig } from '@/config/statusStyles';
+import type { LucideIcon } from 'lucide-react';
+import type { WorkflowSummary } from '@/types/workflow';
+import { STATUS_GROUPS, matchesStatusFilter, type StatusFilter } from '@/config/statusGroups';
 import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
 
 interface SummaryBarProps {
   workflows: WorkflowSummary[];
-  activeFilter: WorkflowStatus | 'all';
-  onFilterChange: (status: WorkflowStatus | 'all') => void;
+  activeFilter: StatusFilter;
+  onFilterChange: (filter: StatusFilter) => void;
 }
-
-const statuses: WorkflowStatus[] = [
-  'succeeded',
-  'failed',
-  'cancelled',
-  'running',
-  'waiting',
-  'queued',
-  'skipped',
-  'unknown',
-];
 
 interface FilterPillProps {
   icon: LucideIcon;
@@ -51,38 +40,19 @@ function FilterPill({ icon: Icon, iconClass, label, count, isActive, onClick }: 
 }
 
 export function SummaryBar({ workflows, activeFilter, onFilterChange }: SummaryBarProps) {
-  const counts = workflows.reduce(
-    (acc, workflow) => {
-      acc[workflow.status] = (acc[workflow.status] || 0) + 1;
-      return acc;
-    },
-    {} as Record<WorkflowStatus, number>
-  );
-
   return (
     <div role="group" aria-label="Filter by status" className="flex flex-wrap items-center gap-2">
-      <FilterPill
-        icon={Circle}
-        iconClass="text-ink"
-        label="All"
-        count={workflows.length}
-        isActive={activeFilter === 'all'}
-        onClick={() => onFilterChange('all')}
-      />
-      {statuses.map((status) => {
-        const config = getStatusConfig(status);
-        return (
-          <FilterPill
-            key={status}
-            icon={config.icon}
-            iconClass={config.text}
-            label={config.label}
-            count={counts[status] ?? 0}
-            isActive={activeFilter === status}
-            onClick={() => onFilterChange(status)}
-          />
-        );
-      })}
+      {STATUS_GROUPS.map((group) => (
+        <FilterPill
+          key={group.id}
+          icon={group.icon}
+          iconClass={group.iconClass}
+          label={group.label}
+          count={workflows.filter((wf) => matchesStatusFilter(wf.status, group.id)).length}
+          isActive={activeFilter === group.id}
+          onClick={() => onFilterChange(group.id)}
+        />
+      ))}
     </div>
   );
 }

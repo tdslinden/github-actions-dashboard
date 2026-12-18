@@ -61,6 +61,7 @@ Left-align record titles and labels. Keep normal letter spacing and preserve the
 
 ### Filters and search
 
+- **Grouped workflow statuses.** Filter by All, Failed, In progress (running, queued, waiting), Succeeded, and Other (cancelled, skipped, unknown), in that order. Cards keep the exact status.
 - **Status filters.** Use 36px-high pills with 12px horizontal padding. Show an icon, label, and count. Start with an All option, distinguish the selected pill, and keep zero-count states visible and subdued. Counts reflect the scope dropdown and search, so each count matches what selecting that pill shows.
 - **Scope dropdown.** Use a matching 36px-high pill capped at 220px, with a leading icon and trailing chevron. Start with an all-items option, sort the remaining options, and mark the selected option with a check.
 - **Search.** Use a 36px-high input capped at 384px, with a 16px leading search icon and a trailing clear action while populated. Match without regard to case against names and any searchable labels. Combine the query with status and scope. Preserve status and scope selections per view and share the query across views.
