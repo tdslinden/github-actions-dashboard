@@ -5,6 +5,8 @@ import { SearchBar } from '@/components/SearchBar';
 import { ScopeDropdown } from '@/components/ScopeDropdown';
 import { FolderGit2 } from 'lucide-react';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
+import { ErrorCard } from '@/components/ErrorCard';
+import { GRID_CLASS } from '@/config/layout';
 import { matchesStatusFilter, type StatusFilter } from '@/config/statusGroups';
 import { useMemo, useState } from 'react';
 import { Header } from './components/Header';
@@ -38,7 +40,11 @@ function App() {
   }, [workflows, project, searchQuery]);
 
   const filteredWorkflows = useMemo(
-    () => scopedWorkflows.filter((wf) => matchesStatusFilter(wf.status, activeFilter)),
+    () =>
+      scopedWorkflows
+        .filter((wf) => matchesStatusFilter(wf.status, activeFilter))
+        // Newest first
+        .sort((a, b) => Date.parse(b.last_run_time) - Date.parse(a.last_run_time)),
     [scopedWorkflows, activeFilter]
   );
 
@@ -46,40 +52,48 @@ function App() {
     return (
       <div className="p-8">
         <Header lastUpdated={lastUpdated} />
-        <div className="flex items-center gap-6 mb-4">
-          {Array.from({ length: 5 }).map((_, i) => (
+        <div className={GRID_CLASS} aria-busy="true" aria-label="Loading workflows">
+          {Array.from({ length: 6 }).map((_, i) => (
             <LoadingSkeleton key={i} />
           ))}
         </div>
       </div>
     );
-  if (error) return <div className="p-8 text-failed">Error: {error}</div>;
+
+  // With nothing to show, the error card stands alone instead of claiming there are no workflows
+  const hasData = workflows.length > 0;
 
   return (
     <div className="p-8">
-      <Header lastUpdated={lastUpdated} />
-      <div className="mb-8 flex flex-wrap items-center gap-4">
-        <SummaryBar
-          workflows={scopedWorkflows}
-          activeFilter={activeFilter}
-          onFilterChange={setActiveFilter}
-        />
-        <ScopeDropdown
-          icon={FolderGit2}
-          allLabel="All projects"
-          options={projects}
-          value={project}
-          onChange={setProject}
-        />
-        <SearchBar
-          value={searchQuery}
-          onChange={setSearchQuery}
-          placeholder="Search workflows..."
-        />
-      </div>
-      <div>
-        <WorkflowGrid workflows={filteredWorkflows} />
-      </div>
+      <Header lastUpdated={lastUpdated} hasError={error !== null} />
+      {error && <ErrorCard message={error} />}
+      {(hasData || !error) && (
+        <>
+          <div className="mb-8 flex flex-wrap items-center gap-4">
+            <SummaryBar
+              workflows={scopedWorkflows}
+              activeFilter={activeFilter}
+              onFilterChange={setActiveFilter}
+            />
+            <ScopeDropdown
+              icon={FolderGit2}
+              allLabel="All projects"
+              options={projects}
+              value={project}
+              onChange={setProject}
+            />
+            <SearchBar
+              value={searchQuery}
+              onChange={setSearchQuery}
+              placeholder="Search workflows..."
+            />
+          </div>
+          <WorkflowGrid
+            workflows={filteredWorkflows}
+            emptyMessage={hasData ? 'No workflows match these filters.' : 'No workflows found.'}
+          />
+        </>
+      )}
     </div>
   );
 }

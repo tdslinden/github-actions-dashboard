@@ -16,7 +16,7 @@ export const STATUS_CONFIG = {
     text: 'text-succeeded',
     soft: 'bg-succeeded/15',
     solid: 'bg-succeeded',
-    border: 'border-succeeded',
+    stripe: '',
   },
   failed: {
     label: 'Failed',
@@ -24,7 +24,7 @@ export const STATUS_CONFIG = {
     text: 'text-failed',
     soft: 'bg-failed/15',
     solid: 'bg-failed',
-    border: 'border-failed',
+    stripe: 'border-l-4 border-l-failed',
   },
   running: {
     label: 'Running',
@@ -32,7 +32,7 @@ export const STATUS_CONFIG = {
     text: 'text-running',
     soft: 'bg-running/15',
     solid: 'bg-running',
-    border: 'border-running',
+    stripe: 'border-l-4 border-l-running',
   },
   queued: {
     label: 'Queued',
@@ -40,7 +40,7 @@ export const STATUS_CONFIG = {
     text: 'text-queued',
     soft: 'bg-queued/15',
     solid: 'bg-queued',
-    border: 'border-queued',
+    stripe: 'border-l-4 border-l-queued',
   },
   cancelled: {
     label: 'Cancelled',
@@ -48,7 +48,7 @@ export const STATUS_CONFIG = {
     text: 'text-cancelled',
     soft: 'bg-cancelled/15',
     solid: 'bg-cancelled',
-    border: 'border-cancelled',
+    stripe: '',
   },
   skipped: {
     label: 'Skipped',
@@ -56,7 +56,7 @@ export const STATUS_CONFIG = {
     text: 'text-skipped',
     soft: 'bg-skipped/15',
     solid: 'bg-skipped',
-    border: 'border-skipped',
+    stripe: '',
   },
   waiting: {
     label: 'Waiting',
@@ -64,7 +64,7 @@ export const STATUS_CONFIG = {
     text: 'text-waiting',
     soft: 'bg-waiting/15',
     solid: 'bg-waiting',
-    border: 'border-waiting',
+    stripe: 'border-l-4 border-l-waiting',
   },
   unknown: {
     label: 'Unknown',
@@ -72,7 +72,7 @@ export const STATUS_CONFIG = {
     text: 'text-unknown',
     soft: 'bg-unknown/15',
     solid: 'bg-unknown',
-    border: 'border-unknown',
+    stripe: 'border-l-4 border-l-unknown',
   },
 } as const;
 

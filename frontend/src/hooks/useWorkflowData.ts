@@ -17,7 +17,7 @@ export function useWorkflowData() {
   const [error, setError] = useState<string | null>(null);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
-  const loadFromCache = (): WorkflowSummary[] | null => {
+  const loadFromCache = (): CacheData | null => {
     try {
       const cached = localStorage.getItem(CACHE_KEY);
       if (cached) {
@@ -25,7 +25,7 @@ export function useWorkflowData() {
 
         const age = Date.now() - timestamp;
         if (age < CACHE_TTL) {
-          return workflows;
+          return { workflows, timestamp };
         }
       }
     } catch (err) {
@@ -60,7 +60,9 @@ export function useWorkflowData() {
       setError(null);
       saveToCache(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unknown error');
+      // fetch throws a TypeError when it gets no response at all
+      if (err instanceof TypeError) setError("Can't reach the backend.");
+      else setError(err instanceof Error ? err.message : 'Unknown error');
     } finally {
       setLoading(false);
     }
@@ -69,7 +71,8 @@ export function useWorkflowData() {
   useEffect(() => {
     const cached = loadFromCache();
     if (cached) {
-      setWorkflows(cached);
+      setWorkflows(cached.workflows);
+      setLastUpdated(new Date(cached.timestamp));
       setLoading(false);
     }
 
