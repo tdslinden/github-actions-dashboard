@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 from typing import List
 
 from app.github_client import GitHubClient
-from app.models import WorkflowRun
+from app.models import Runner, WorkflowRun
 
 LONG_BRANCH = "feature/migrate-checkout-to-the-new-payments-provider-behind-a-flag"
 LONG_NAME = "End-to-End Browser Tests (Chromium, Firefox, WebKit) on Staging"
@@ -82,6 +82,34 @@ MOCK_RUNS = {
     ],
 }
 # fmt: on
+
+
+# name, status, os, scope, group, labels
+# fmt: off
+_RUNNER_ROWS = [
+    ("build-linux-01", "active", "Linux", "org", "Build pool", ["self-hosted", "linux", "x64", "docker"]),
+    ("build-linux-02", "idle", "Linux", "org", "Build pool", ["self-hosted", "linux", "x64", "docker"]),
+    ("build-linux-arm-01", "offline", "Linux", "org", "Build pool", ["self-hosted", "linux", "arm64"]),
+    ("deploy-prod-01", "idle", "Linux", "org", "Deploy pool", ["self-hosted", "linux", "production", "restricted-network-access"]),
+    ("mac-mini-ios-01", "active", "macOS", "org", "Mobile pool", ["self-hosted", "macos", "arm64", "xcode"]),
+    ("windows-signing-01", "idle", "Windows", "org", "Mobile pool", ["self-hosted", "windows", "x64", "code-signing"]),
+    ("homelab-pi", "idle", "Linux", "home-automation", "Default", ["self-hosted", "linux", "arm64", "raspberry-pi"]),
+    ("sam-desktop-gpu", "offline", "Windows", "cli-toolkit", "Default", ["self-hosted", "windows", "x64", "gpu"]),
+]
+# fmt: on
+
+MOCK_RUNNERS = [
+    Runner(
+        id=201 + index,
+        name=name,
+        status=status,
+        os=os,
+        scope=scope,
+        group=group,
+        labels=labels,
+    )
+    for index, (name, status, os, scope, group, labels) in enumerate(_RUNNER_ROWS)
+]
 
 
 class MockGitHubClient(GitHubClient):

@@ -53,3 +53,15 @@ class WorkflowSummary(BaseModel):
     run_attempt: int
     branch: str
     html_url: HttpUrl
+
+
+class Runner(BaseModel):
+    """A self-hosted runner, for the Runners view"""
+
+    id: int
+    name: str
+    status: Literal["idle", "active", "offline"]
+    os: str
+    scope: str  # "org", or the repo a runner is registered to
+    group: str
+    labels: list[str]
