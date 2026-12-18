@@ -21,10 +21,10 @@ function App() {
     [workflows]
   );
 
-  const filteredWorkflows = useMemo(() => {
+  // Project and search apply first, so the status counts match what a click will show
+  const scopedWorkflows = useMemo(() => {
     const query = searchQuery.toLowerCase();
     return workflows.filter((wf) => {
-      const matchesStatus = activeFilter === 'all' || wf.status === activeFilter;
       const matchesProject = project === null || wf.repo_name === project;
       const matchesSearch = [
         wf.display_title,
@@ -33,9 +33,17 @@ function App() {
         wf.branch,
         wf.triggered_by,
       ].some((text) => text.toLowerCase().includes(query));
-      return matchesStatus && matchesProject && matchesSearch;
+      return matchesProject && matchesSearch;
     });
-  }, [workflows, activeFilter, project, searchQuery]);
+  }, [workflows, project, searchQuery]);
+
+  const filteredWorkflows = useMemo(
+    () =>
+      activeFilter === 'all'
+        ? scopedWorkflows
+        : scopedWorkflows.filter((wf) => wf.status === activeFilter),
+    [scopedWorkflows, activeFilter]
+  );
 
   if (loading)
     return (
@@ -55,7 +63,7 @@ function App() {
       <Header lastUpdated={lastUpdated} />
       <div className="mb-8 flex flex-wrap items-center gap-4">
         <SummaryBar
-          workflows={workflows}
+          workflows={scopedWorkflows}
           activeFilter={activeFilter}
           onFilterChange={setActiveFilter}
         />
