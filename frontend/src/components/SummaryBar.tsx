@@ -35,9 +35,6 @@ export function SummaryBar({ workflows, activeFilter, onFilterChange }: SummaryB
         const allConfig = {
           label: 'All',
           icon: Circle,
-          bgActive: 'bg-teal-600',
-          bgInactive: 'bg-teal-500/30',
-          textInactive: 'text-teal-100',
         };
         const isActive = activeFilter === 'all';
         return (
@@ -45,10 +42,10 @@ export function SummaryBar({ workflows, activeFilter, onFilterChange }: SummaryB
             variant={isActive ? 'default' : 'outline'}
             size="lg"
             onClick={() => onFilterChange('all')}
-            className={`cursor-pointer flex flex-col items-start justify-center w-[170px] h-[90px] px-6 py-4 border-none shadow-none transition-all duration-200 rounded-xl ${isActive ? `${allConfig.bgActive} text-white scale-105 z-10` : `${allConfig.bgInactive} ${allConfig.textInactive}`}`}
+            className={`cursor-pointer flex flex-col items-start justify-center w-[170px] h-[90px] px-6 py-4 border-none shadow-none transition-all duration-200 rounded-xl ${isActive ? 'bg-interactive text-ink scale-105 z-10' : 'bg-surface text-ink'}`}
           >
             <div className="flex flex-row items-center gap-3 h-full w-full">
-              <Circle className={isActive ? 'text-white' : 'text-teal-200'} size={40} />
+              <Circle className="text-ink" size={40} />
               <div className="flex flex-col items-start justify-center">
                 <span className="text-lg font-bold capitalize">{allConfig.label}</span>
                 <span className="text-base font-semibold tracking-wide">{workflows.length}</span>
@@ -69,11 +66,11 @@ export function SummaryBar({ workflows, activeFilter, onFilterChange }: SummaryB
             variant={isActive ? 'default' : 'outline'}
             size="lg"
             onClick={() => onFilterChange(status)}
-            className={`cursor-pointer flex flex-col items-start justify-center w-[170px] h-[90px] px-6 py-4 border-none shadow-none transition-all duration-200 rounded-xl ${isActive ? `${config.bgActive} text-white scale-105 z-10` : `${config.bgInactive} ${config.textInactive}`} ${count === 0 ? 'opacity-50 pointer-events-none' : ''}`}
+            className={`cursor-pointer flex flex-col items-start justify-center w-[170px] h-[90px] px-6 py-4 border-none shadow-none transition-all duration-200 rounded-xl ${isActive ? `${config.solid} text-canvas scale-105 z-10` : `${config.soft} text-ink`} ${count === 0 ? 'opacity-50 pointer-events-none' : ''}`}
             key={status}
           >
             <div className="flex flex-row items-center gap-3 h-full w-full">
-              <Icon className={isActive ? 'text-white' : config.iconColor} size={40} />
+              <Icon className={isActive ? 'text-canvas' : config.text} size={40} />
               <div className="flex flex-col items-start justify-center">
                 <span className="text-lg font-bold capitalize">{config.label}</span>
                 <span className="text-base font-semibold tracking-wide">{count}</span>

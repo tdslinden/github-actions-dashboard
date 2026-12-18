@@ -8,7 +8,7 @@ interface WorkflowGridProps {
 export function WorkflowGrid({ workflows }: WorkflowGridProps) {
   if (workflows.length === 0) {
     return (
-      <div className="flex items-center justify-center min-h-[400px] text-white text-xl">
+      <div className="flex items-center justify-center min-h-[400px] text-ink-muted text-xl">
         No workflows found.
       </div>
     );

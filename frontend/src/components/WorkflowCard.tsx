@@ -13,7 +13,7 @@ interface WorkflowCardProps {
 export function WorkflowCard({ workflow }: WorkflowCardProps) {
   const statusConfig = getStatusConfig(workflow.status);
   const StatusIcon = statusConfig.icon;
-  const statusColor = statusConfig.iconColor;
+  const statusColor = statusConfig.text;
   const lastRunTime = formatDistanceToNow(new Date(workflow.last_run_time), { addSuffix: true });
 
   return (
@@ -23,11 +23,8 @@ export function WorkflowCard({ workflow }: WorkflowCardProps) {
       target="_blank"
       rel="noopener noreferrer"
     >
-      <Card
-        className={`w-full ${statusConfig.borderColor} bg-[#0e121b]`}
-        style={{ boxShadow: statusConfig.glowColor }}
-      >
-        <CardHeader className="text-white">
+      <Card className={`w-full ${statusConfig.border}`}>
+        <CardHeader>
           <CardTitle className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <StatusIcon
@@ -35,17 +32,20 @@ export function WorkflowCard({ workflow }: WorkflowCardProps) {
                   workflow.status === 'running' ? `${statusColor} animate-spin` : statusColor
                 }
               />
-              <Badge className={`text-base ${statusConfig.badgeBgColor}`}>
+              <Badge
+                variant="outline"
+                className={`border-transparent text-base ${statusConfig.soft} ${statusColor}`}
+              >
                 {statusConfig.label}
               </Badge>
             </div>
-            <ExternalLinkIcon className="text-gray-400" size={16} />
+            <ExternalLinkIcon className="text-ink-muted" size={16} />
           </CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-lg font-bold">{workflow.workflow_name}</p>
-          <p className="text-gray-400">{workflow.repo_name}</p>
-          <p className="text-gray-400">{workflow.branch}</p>
+          <p className="text-ink-muted">{workflow.repo_name}</p>
+          <p className="text-ink-muted">{workflow.branch}</p>
           <p className="text-sm mt-10">@{workflow.triggered_by}</p>
           <p className="text-sm">
             {lastRunTime} &#x2022; Run #{workflow.run_number}

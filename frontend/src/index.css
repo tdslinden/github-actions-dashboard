@@ -1,11 +1,90 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+/* Colour values. Components use the token names below, never literal colours. */
+:root {
+  color-scheme: light;
+  --canvas: #f6f6f7;
+  --surface: #ffffff;
+  --subtle: #eeeef0;
+  --interactive: #e2e2e6;
+  --outline: #d9d9de;
+  --ink: #18181b;
+  --ink-muted: #55565e;
+  --focus: #1f63b5;
+  --succeeded: #11713a;
+  --failed: #bd212d;
+  --running: #1d5fae;
+  --queued: #855600;
+  --waiting: #6b3bb0;
+  --cancelled: #5c5d66;
+  --skipped: #5c5d66;
+  --unknown: #5c5d66;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #0a0b0d;
+  --surface: #1c1d1f;
+  --subtle: #252629;
+  --interactive: #3a3b3e;
+  --outline: #35363a;
+  --ink: #f0f0f2;
+  --ink-muted: #b0b1b8;
+  --focus: #6ea8e8;
+  --succeeded: #2fcf63;
+  --failed: #f4656f;
+  --running: #6ea8e8;
+  --queued: #e5b556;
+  --waiting: #b794f4;
+  --cancelled: #a2a3ad;
+  --skipped: #a2a3ad;
+  --unknown: #a2a3ad;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-interactive: var(--interactive);
+  --color-outline: var(--outline);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-focus: var(--focus);
+  --color-succeeded: var(--succeeded);
+  --color-failed: var(--failed);
+  --color-running: var(--running);
+  --color-queued: var(--queued);
+  --color-waiting: var(--waiting);
+  --color-cancelled: var(--cancelled);
+  --color-skipped: var(--skipped);
+  --color-unknown: var(--unknown);
+
+  /* Names the components in components/ui expect */
+  --color-background: var(--canvas);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-primary: var(--interactive);
+  --color-primary-foreground: var(--ink);
+  --color-secondary: var(--subtle);
+  --color-secondary-foreground: var(--ink);
+  --color-accent: var(--interactive);
+  --color-accent-foreground: var(--ink);
+  --color-muted: var(--subtle);
+  --color-muted-foreground: var(--ink-muted);
+  --color-destructive: var(--failed);
+  --color-destructive-foreground: var(--canvas);
+  --color-border: var(--outline);
+  --color-input: var(--outline);
+  --color-ring: var(--focus);
+}
 
 @layer base {
-  body {
-    @apply bg-[#0f1724];
+  * {
+    border-color: var(--outline);
   }
 
-  p {
-    color: white;
+  body {
+    @apply bg-canvas text-ink antialiased;
   }
 }

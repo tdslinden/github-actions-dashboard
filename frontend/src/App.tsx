@@ -32,7 +32,7 @@ function App() {
         </div>
       </div>
     );
-  if (error) return <div className="p-8 text-red-600">Error: {error}</div>;
+  if (error) return <div className="p-8 text-failed">Error: {error}</div>;
 
   return (
     <div className="p-8">

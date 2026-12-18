@@ -10,17 +10,17 @@ interface SearchBarProps {
 export function SearchBar({ value, onChange }: SearchBarProps) {
   return (
     <div className="relative w-full max-w-sm">
-      <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-white" />
+      <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted" />
       {value && (
         <X
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-white cursor-pointer"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted cursor-pointer"
           size={18}
           aria-label="Clear search"
           onClick={() => onChange('')}
         />
       )}
       <Input
-        className="pl-10 bg-[#181e2a] text-white rounded-xl shadow"
+        className="pl-10 bg-surface text-ink rounded-xl shadow"
         type="text"
         placeholder="Search..."
         value={value}
