@@ -20,7 +20,7 @@ The UI filters, counts and colours on a single value.
 - Frontend union (8): `frontend/src/types/workflow.ts`
 - Filter groups (All, Failed, In progress, Succeeded, Other): `frontend/src/config/statusGroups.ts`
 - Label, icon, colour classes and stripe: `frontend/src/config/statusStyles.ts`
-- Colour values per theme: `frontend/src/index.css`
+- Colour tokens: `frontend/src/index.css` maps each status to a Primer variable
 
 ## Connected to
 - **field of:** [WorkflowSummary](workflow-summary.md)

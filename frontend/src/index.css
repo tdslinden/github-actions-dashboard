@@ -1,44 +1,42 @@
 @import 'tailwindcss';
+@import '@primer/primitives/dist/css/functional/themes/light.css';
+@import '@primer/primitives/dist/css/functional/themes/dark.css';
 
-/* Colour values. Components use the token names below, never literal colours. */
+/* Colour values come from Primer. Components use the token names below, never literal colours. */
 :root {
   color-scheme: light;
-  --canvas: #f6f6f7;
-  --surface: #ffffff;
-  --subtle: #eeeef0;
-  --interactive: #e2e2e6;
-  --outline: #d9d9de;
-  --ink: #18181b;
-  --ink-muted: #55565e;
-  --focus: #1f63b5;
-  --succeeded: #11713a;
-  --failed: #bd212d;
-  --running: #1d5fae;
-  --queued: #855600;
-  --waiting: #6b3bb0;
-  --cancelled: #5c5d66;
-  --skipped: #5c5d66;
-  --unknown: #5c5d66;
+  --canvas: var(--bgColor-muted);
+  --surface: var(--bgColor-default);
+  --subtle: var(--bgColor-neutral-muted);
+  --interactive: var(--control-bgColor-active);
+  --outline: var(--borderColor-default);
+  --ink: var(--fgColor-default);
+  --ink-muted: var(--fgColor-muted);
+  --focus: var(--borderColor-accent-emphasis);
+  --succeeded: var(--fgColor-success);
+  --failed: var(--fgColor-danger);
+  --running: var(--fgColor-accent);
+  --queued: var(--fgColor-attention);
+  --waiting: var(--fgColor-done);
+  --cancelled: var(--fgColor-neutral);
+  --skipped: var(--fgColor-neutral);
+  --unknown: var(--fgColor-neutral);
+  /* Badge fills: Primer's muted background for the same role */
+  --succeeded-soft: var(--bgColor-success-muted);
+  --failed-soft: var(--bgColor-danger-muted);
+  --running-soft: var(--bgColor-accent-muted);
+  --queued-soft: var(--bgColor-attention-muted);
+  --waiting-soft: var(--bgColor-done-muted);
+  --cancelled-soft: var(--bgColor-neutral-muted);
+  --skipped-soft: var(--bgColor-neutral-muted);
+  --unknown-soft: var(--bgColor-neutral-muted);
 }
 
-:root[data-theme='dark'] {
+/* Dark surfaces step up from the page, so these two swap */
+:root[data-color-mode='dark'] {
   color-scheme: dark;
-  --canvas: #0a0b0d;
-  --surface: #1c1d1f;
-  --subtle: #252629;
-  --interactive: #3a3b3e;
-  --outline: #35363a;
-  --ink: #f0f0f2;
-  --ink-muted: #b0b1b8;
-  --focus: #6ea8e8;
-  --succeeded: #2fcf63;
-  --failed: #f4656f;
-  --running: #6ea8e8;
-  --queued: #e5b556;
-  --waiting: #b794f4;
-  --cancelled: #a2a3ad;
-  --skipped: #a2a3ad;
-  --unknown: #a2a3ad;
+  --canvas: var(--bgColor-default);
+  --surface: var(--bgColor-muted);
 }
 
 @theme inline {
@@ -59,6 +57,14 @@
   --color-cancelled: var(--cancelled);
   --color-skipped: var(--skipped);
   --color-unknown: var(--unknown);
+  --color-succeeded-soft: var(--succeeded-soft);
+  --color-failed-soft: var(--failed-soft);
+  --color-running-soft: var(--running-soft);
+  --color-queued-soft: var(--queued-soft);
+  --color-waiting-soft: var(--waiting-soft);
+  --color-cancelled-soft: var(--cancelled-soft);
+  --color-skipped-soft: var(--skipped-soft);
+  --color-unknown-soft: var(--unknown-soft);
 
   /* Names the components in components/ui expect */
   --color-background: var(--canvas);

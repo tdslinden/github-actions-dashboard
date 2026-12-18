@@ -7,7 +7,7 @@ export const RUNNER_STATUS = {
     activity: 'running a job',
     icon: Activity,
     text: 'text-succeeded',
-    soft: 'bg-succeeded/15',
+    soft: 'bg-succeeded-soft',
     stripe: 'border-l-4 border-l-succeeded',
   },
   idle: {
@@ -15,7 +15,7 @@ export const RUNNER_STATUS = {
     activity: 'ready',
     icon: CircleDot,
     text: 'text-running',
-    soft: 'bg-running/15',
+    soft: 'bg-running-soft',
     stripe: '',
   },
   offline: {
@@ -23,7 +23,7 @@ export const RUNNER_STATUS = {
     activity: 'offline',
     icon: CircleOff,
     text: 'text-unknown',
-    soft: 'bg-unknown/15',
+    soft: 'bg-unknown-soft',
     stripe: 'border-l-4 border-l-unknown',
   },
 } as const;

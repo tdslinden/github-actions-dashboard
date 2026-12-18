@@ -38,6 +38,26 @@ Use the destination theme to supply these roles. Map recurring status cues consi
 - Put the toggle opposite the page title, showing the theme it switches to.
 - Components use role tokens only, never literal colours.
 
+### Colour
+
+Colours come from Primer Primitives (`@primer/primitives`), light and dark themes.
+
+| Role or status | Primer token |
+| --- | --- |
+| Canvas | Light `bgColor-muted`, dark `bgColor-default` |
+| Surface | Light `bgColor-default`, dark `bgColor-muted` |
+| Subtle fill, interactive fill | `bgColor-neutral-muted`, `control-bgColor-active` |
+| Outline, focus | `borderColor-default`, `borderColor-accent-emphasis` |
+| Primary and secondary text | `fgColor-default`, `fgColor-muted` |
+| Succeeded, active | `fgColor-success` |
+| Failed | `fgColor-danger` |
+| Running, idle | `fgColor-accent` |
+| Queued | `fgColor-attention` |
+| Waiting | `fgColor-done` |
+| Cancelled, skipped, unknown, offline | `fgColor-neutral` |
+
+Badge fills use the matching `bgColor-*-muted` token.
+
 ### Spacing and shape
 
 - Use 32px page padding and 32px between major sections. Use 24px grid gaps and card insets, 16px between toolbar groups and card content groups, and 8px between related controls or between an icon and its label.

@@ -15,11 +15,11 @@ function readSavedTheme(): string | null {
 
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() =>
-    document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
+    document.documentElement.dataset.colorMode === 'dark' ? 'dark' : 'light'
   );
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.colorMode = theme;
   }, [theme]);
 
   // Follow the system setting until the user picks a theme
