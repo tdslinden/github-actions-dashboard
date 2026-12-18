@@ -1,7 +1,8 @@
+import { Circle, type LucideIcon } from 'lucide-react';
 import type { WorkflowStatus, WorkflowSummary } from '@/types/workflow';
-import { Button } from './ui/button';
 import { getStatusConfig } from '@/config/statusStyles';
-import { Circle } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { Button } from './ui/button';
 
 interface SummaryBarProps {
   workflows: WorkflowSummary[];
@@ -17,7 +18,37 @@ const statuses: WorkflowStatus[] = [
   'waiting',
   'queued',
   'skipped',
+  'unknown',
 ];
+
+interface FilterPillProps {
+  icon: LucideIcon;
+  iconClass: string;
+  label: string;
+  count: number;
+  isActive: boolean;
+  onClick: () => void;
+}
+
+function FilterPill({ icon: Icon, iconClass, label, count, isActive, onClick }: FilterPillProps) {
+  return (
+    <Button
+      variant="outline"
+      onClick={onClick}
+      aria-pressed={isActive}
+      // An empty filter stays clickable while selected, so it never looks stuck
+      disabled={count === 0 && !isActive}
+      className={cn(
+        'cursor-pointer rounded-full bg-surface px-3 text-ink-muted shadow-none duration-150',
+        isActive && 'bg-interactive text-ink'
+      )}
+    >
+      <Icon className={iconClass} />
+      {label}
+      <span className="text-xs tabular-nums">{count}</span>
+    </Button>
+  );
+}
 
 export function SummaryBar({ workflows, activeFilter, onFilterChange }: SummaryBarProps) {
   const counts = workflows.reduce(
@@ -29,54 +60,27 @@ export function SummaryBar({ workflows, activeFilter, onFilterChange }: SummaryB
   );
 
   return (
-    <div className="flex items-center gap-4 flex-wrap justify-start w-full py-2">
-      {/* Config for "all" button */}
-      {(() => {
-        const allConfig = {
-          label: 'All',
-          icon: Circle,
-        };
-        const isActive = activeFilter === 'all';
-        return (
-          <Button
-            variant={isActive ? 'default' : 'outline'}
-            size="lg"
-            onClick={() => onFilterChange('all')}
-            className={`cursor-pointer flex flex-col items-start justify-center w-[170px] h-[90px] px-6 py-4 border-none shadow-none transition-all duration-200 rounded-xl ${isActive ? 'bg-interactive text-ink scale-105 z-10' : 'bg-surface text-ink'}`}
-          >
-            <div className="flex flex-row items-center gap-3 h-full w-full">
-              <Circle className="text-ink" size={40} />
-              <div className="flex flex-col items-start justify-center">
-                <span className="text-lg font-bold capitalize">{allConfig.label}</span>
-                <span className="text-base font-semibold tracking-wide">{workflows.length}</span>
-              </div>
-            </div>
-          </Button>
-        );
-      })()}
-
-      {/* Config for individual status buttons */}
+    <div role="group" aria-label="Filter by status" className="flex flex-wrap items-center gap-2">
+      <FilterPill
+        icon={Circle}
+        iconClass="text-ink"
+        label="All"
+        count={workflows.length}
+        isActive={activeFilter === 'all'}
+        onClick={() => onFilterChange('all')}
+      />
       {statuses.map((status) => {
-        const count = counts[status] ?? 0;
         const config = getStatusConfig(status);
-        const Icon = config.icon;
-        const isActive = activeFilter === status;
         return (
-          <Button
-            variant={isActive ? 'default' : 'outline'}
-            size="lg"
-            onClick={() => onFilterChange(status)}
-            className={`cursor-pointer flex flex-col items-start justify-center w-[170px] h-[90px] px-6 py-4 border-none shadow-none transition-all duration-200 rounded-xl ${isActive ? `${config.solid} text-canvas scale-105 z-10` : `${config.soft} text-ink`} ${count === 0 ? 'opacity-50 pointer-events-none' : ''}`}
+          <FilterPill
             key={status}
-          >
-            <div className="flex flex-row items-center gap-3 h-full w-full">
-              <Icon className={isActive ? 'text-canvas' : config.text} size={40} />
-              <div className="flex flex-col items-start justify-center">
-                <span className="text-lg font-bold capitalize">{config.label}</span>
-                <span className="text-base font-semibold tracking-wide">{count}</span>
-              </div>
-            </div>
-          </Button>
+            icon={config.icon}
+            iconClass={config.text}
+            label={config.label}
+            count={counts[status] ?? 0}
+            isActive={activeFilter === status}
+            onClick={() => onFilterChange(status)}
+          />
         );
       })}
     </div>

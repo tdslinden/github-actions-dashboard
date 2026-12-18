@@ -42,6 +42,7 @@
 }
 
 @theme inline {
+  --font-display: 'Arial Black', Arial, system-ui, sans-serif;
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-subtle: var(--subtle);

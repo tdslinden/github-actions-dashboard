@@ -7,14 +7,17 @@ interface HeaderProps {
 
 export function Header({ lastUpdated }: HeaderProps) {
   return (
-    <div className="mb-4">
+    <header className="mb-8">
       <div className="flex items-start justify-between gap-4">
-        <h1 className="text-3xl font-bold mb-2">GitHub Actions Dashboard</h1>
+        <h1 className="font-display text-3xl font-black text-balance">GitHub Actions Dashboard</h1>
         <ThemeToggle />
       </div>
-      <p className="text-ink-muted">
-        Last updated: {lastUpdated && formatDistanceToNow(lastUpdated, { addSuffix: true })}
+      <p className="mt-1 flex items-center gap-2 font-mono text-xs text-ink-muted">
+        <span aria-hidden="true" className="size-2 rounded-full bg-succeeded" />
+        {lastUpdated
+          ? `Last updated ${formatDistanceToNow(lastUpdated, { addSuffix: true })}`
+          : 'Waiting for data'}
       </p>
-    </div>
+    </header>
   );
 }

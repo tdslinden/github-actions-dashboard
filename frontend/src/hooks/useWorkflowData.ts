@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import type { WorkflowSummary } from '../types/workflow';
 import { fetchWorkflows } from '../api/workflows';
 
-const CACHE_KEY = 'workflow_cache';
+const CACHE_KEY = 'workflow_cache_v2';
 const POLL_INTERVAL = 30000;
 const CACHE_TTL = 24 * 60 * 60 * 1000; // 24 hours
 

@@ -2,6 +2,8 @@ import { useWorkflowData } from '@/hooks/useWorkflowData';
 import { WorkflowGrid } from '@/components/WorkflowGrid';
 import { SummaryBar } from '@/components/SummaryBar';
 import { SearchBar } from '@/components/SearchBar';
+import { ScopeDropdown } from '@/components/ScopeDropdown';
+import { FolderGit2 } from 'lucide-react';
 import { LoadingSkeleton } from '@/components/LoadingSkeleton';
 import type { WorkflowStatus } from './types/workflow';
 import { useMemo, useState } from 'react';
@@ -12,14 +14,28 @@ function App() {
   const [activeFilter, setActiveFilter] = useState<'all' | WorkflowStatus>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
+  const [project, setProject] = useState<string | null>(null);
+
+  const projects = useMemo(
+    () => [...new Set(workflows.map((wf) => wf.repo_name))].sort(),
+    [workflows]
+  );
+
   const filteredWorkflows = useMemo(() => {
+    const query = searchQuery.toLowerCase();
     return workflows.filter((wf) => {
       const matchesStatus = activeFilter === 'all' || wf.status === activeFilter;
-      const matchesSearch =
-        searchQuery === '' || wf.workflow_name.toLowerCase().includes(searchQuery.toLowerCase());
-      return matchesStatus && matchesSearch;
+      const matchesProject = project === null || wf.repo_name === project;
+      const matchesSearch = [
+        wf.display_title,
+        wf.workflow_name,
+        wf.repo_name,
+        wf.branch,
+        wf.triggered_by,
+      ].some((text) => text.toLowerCase().includes(query));
+      return matchesStatus && matchesProject && matchesSearch;
     });
-  }, [workflows, activeFilter, searchQuery]);
+  }, [workflows, activeFilter, project, searchQuery]);
 
   if (loading)
     return (
@@ -37,15 +53,24 @@ function App() {
   return (
     <div className="p-8">
       <Header lastUpdated={lastUpdated} />
-      <div className="mb-4">
+      <div className="mb-8 flex flex-wrap items-center gap-4">
         <SummaryBar
           workflows={workflows}
           activeFilter={activeFilter}
           onFilterChange={setActiveFilter}
         />
-      </div>
-      <div className="mb-10">
-        <SearchBar value={searchQuery} onChange={setSearchQuery} />
+        <ScopeDropdown
+          icon={FolderGit2}
+          allLabel="All projects"
+          options={projects}
+          value={project}
+          onChange={setProject}
+        />
+        <SearchBar
+          value={searchQuery}
+          onChange={setSearchQuery}
+          placeholder="Search workflows..."
+        />
       </div>
       <div>
         <WorkflowGrid workflows={filteredWorkflows} />
