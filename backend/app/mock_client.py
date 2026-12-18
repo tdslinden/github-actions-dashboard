@@ -18,66 +18,70 @@ STARTUP_FAILURE = ("completed", "startup_failure")
 RUNNING = ("in_progress", None)
 QUEUED = ("queued", None)
 WAITING = ("waiting", None)
+PENDING = ("pending", None)  # not mapped, so it shows as unknown
 
-# repo -> (workflow file, workflow name, branch, state, minutes ago, actor, event)
+# repo -> (workflow file, workflow name, branch, state, minutes ago, actor, event, title)
+# fmt: off
 MOCK_RUNS = {
     "payments-api": [
-        ("ci.yml", "CI", "main", PASSED, 12, "priya-dev", "push"),
-        ("ci.yml", "CI", "main", FAILED, 190, "marcus-w", "push"),  # older run
-        ("ci.yml", "CI", LONG_BRANCH, FAILED, 25, "marcus-w", "pull_request"),
-        ("deploy.yml", "Deploy", "main", WAITING, 9, "priya-dev", "workflow_dispatch"),
+        ("ci.yml", "CI", "main", PASSED, 12, "priya-dev", "push", "Retry card captures when the gateway times out"),
+        ("ci.yml", "CI", "main", FAILED, 190, "marcus-w", "push", "Bump request timeout for card captures"),  # older run
+        ("ci.yml", "CI", LONG_BRANCH, FAILED, 25, "marcus-w", "pull_request", "Move checkout to the new payments provider behind a flag"),
+        ("deploy.yml", "Deploy", "main", WAITING, 9, "priya-dev", "workflow_dispatch", "Deploy the payments service to production"),
     ],
     "web-storefront": [
-        ("ci.yml", "CI", "develop", RUNNING, 3, "sofia-r", "push"),
-        ("e2e.yml", LONG_NAME, "main", FAILED, 47, "sofia-r", "schedule"),
-        ("deploy.yml", "Deploy", "release/2.4", PASSED, 310, "jchen", "release"),
+        ("ci.yml", "CI", "develop", RUNNING, 3, "sofia-r", "push", "Cache product images at the edge"),
+        ("e2e.yml", LONG_NAME, "main", FAILED, 47, "sofia-r", "schedule", "Run the nightly browser suite against staging"),
+        ("deploy.yml", "Deploy", "release/2.4", PASSED, 310, "jchen", "release", "Ship storefront 2.4"),
     ],
     "auth-service": [
-        ("ci.yml", "CI", "main", PASSED, 65, "jchen", "push"),
-        ("codeql.yml", "CodeQL", "main", PASSED, 540, "jchen", "schedule"),
-        ("ci.yml", "CI", "dependabot/pip/cryptography-45.0.1", QUEUED, 1, "dependabot[bot]", "pull_request"),
+        ("ci.yml", "CI", "main", PASSED, 65, "jchen", "push", "Rotate session keys without logging users out"),
+        ("codeql.yml", "CodeQL", "main", PASSED, 540, "jchen", "schedule", "Weekly code scanning"),
+        ("ci.yml", "CI", "dependabot/pip/cryptography-45.0.1", QUEUED, 1, "dependabot[bot]", "pull_request", "Bump cryptography to 45.0.1"),
     ],
     "mobile-app": [
-        ("build-ios.yml", "Build iOS", "develop", RUNNING, 14, "amara-o", "push"),
-        ("build-android.yml", "Build Android", "develop", QUEUED, 2, "amara-o", "push"),
-        ("release.yml", "Release", "release/5.0", CANCELLED, 130, "marcus-w", "workflow_dispatch"),
+        ("build-ios.yml", "Build iOS", "develop", RUNNING, 14, "amara-o", "push", "Add offline support to the order history screen"),
+        ("build-android.yml", "Build Android", "develop", QUEUED, 2, "amara-o", "push", "Fix crash when opening a push notification"),
+        ("release.yml", "Release", "release/5.0", CANCELLED, 130, "marcus-w", "workflow_dispatch", "Release mobile 5.0"),
     ],
     "infra-terraform": [
-        ("plan.yml", "Terraform Plan", "feature/add-read-replica", PASSED, 38, "devon-k", "pull_request"),
-        ("apply.yml", "Terraform Apply", "main", FAILED, 220, "devon-k", "push"),
-        ("drift.yml", "Drift Detection", "main", PASSED, 400, "devon-k", "schedule"),
+        ("plan.yml", "Terraform Plan", "feature/add-read-replica", PASSED, 38, "devon-k", "pull_request", "Add a read replica for the reporting database"),
+        ("apply.yml", "Terraform Apply", "main", FAILED, 220, "devon-k", "push", "Apply network changes to production"),
+        ("drift.yml", "Drift Detection", "main", PASSED, 400, "devon-k", "schedule", "Check for configuration drift"),
     ],
     "data-pipeline": [
-        ("nightly.yml", "Nightly Tests", "main", FAILED, 480, "priya-dev", "schedule"),
-        ("lint.yml", "Lint", "feature/backfill-job", CANCELLED, 75, "lee-n", "pull_request"),
+        ("nightly.yml", "Nightly Tests", "main", FAILED, 480, "priya-dev", "schedule", "Run the nightly pipeline tests"),
+        ("lint.yml", "Lint", "feature/backfill-job", CANCELLED, 75, "lee-n", "pull_request", "Backfill orders from the old warehouse"),
     ],
     "design-system": [
-        ("ci.yml", "CI", "main", PASSED, 150, "sofia-r", "push"),
-        ("publish.yml", "Publish Package", "main", SKIPPED, 149, "sofia-r", "push"),
-        ("visual.yml", "Visual Regression", "feature/dark-mode", RUNNING, 6, "lee-n", "pull_request"),
+        ("ci.yml", "CI", "main", PASSED, 150, "sofia-r", "push", "Align button focus rings across themes"),
+        ("publish.yml", "Publish Package", "main", SKIPPED, 149, "sofia-r", "push", "Publish the component package"),
+        ("visual.yml", "Visual Regression", "feature/dark-mode", RUNNING, 6, "lee-n", "pull_request", "Add dark mode to form controls"),
     ],
     "docs-site": [
-        ("pages.yml", "Deploy Docs", "main", PASSED, 260, "lee-n", "push"),
+        ("pages.yml", "Deploy Docs", "main", PASSED, 260, "lee-n", "push", "Publish the updated getting started guide"),
         # GitHub names a run by its file path when it cannot parse the file
-        ("links.yml", ".github/workflows/links.yml", "main", STARTUP_FAILURE, 18, "amara-o", "push"),
+        ("links.yml", ".github/workflows/links.yml", "main", STARTUP_FAILURE, 18, "amara-o", "push", "Add a weekly broken link check"),
     ],
     "dotfiles": [
-        ("lint.yml", "ShellCheck", "main", PASSED, 700, "sam-solo", "push"),
+        ("lint.yml", "ShellCheck", "main", PASSED, 700, "sam-solo", "push", "Tidy the shell aliases"),
     ],
     "personal-blog": [
-        ("pages.yml", "Publish Site", "main", RUNNING, 1, "sam-solo", "push"),
-        ("links.yml", "Link Check", "main", CANCELLED, 900, "sam-solo", "schedule"),
+        ("pages.yml", "Publish Site", "main", RUNNING, 1, "sam-solo", "push", "Write up the home lab migration"),
+        ("links.yml", "Link Check", "main", CANCELLED, 900, "sam-solo", "schedule", "Check external links"),
     ],
     "home-automation": [
-        ("validate.yml", "Validate Config", "main", FAILED, 95, "sam-solo", "push"),
-        ("backup.yml", "Nightly Backup", "main", QUEUED, 4, "sam-solo", "schedule"),
+        ("validate.yml", "Validate Config", "main", FAILED, 95, "sam-solo", "push", "Add motion sensors to the hallway lights"),
+        ("backup.yml", "Nightly Backup", "main", QUEUED, 4, "sam-solo", "schedule", "Nightly configuration backup"),
+        ("update.yml", "Update Devices", "main", PENDING, 8, "sam-solo", "schedule", "Check devices for firmware updates"),
     ],
     "cli-toolkit": [
-        ("release.yml", "Release", "main", PASSED, 1100, "sam-solo", "release"),
-        ("ci.yml", "CI", "feature/windows-support", CANCELLED, 55, "sam-solo", "pull_request"),
-        ("ci.yml", "CI", "main", PASSED, 56, "sam-solo", "push"),
+        ("release.yml", "Release", "main", PASSED, 1100, "sam-solo", "release", "Release 0.8.0"),
+        ("ci.yml", "CI", "feature/windows-support", CANCELLED, 55, "sam-solo", "pull_request", "Support paths with spaces on Windows"),
+        ("ci.yml", "CI", "main", PASSED, 56, "sam-solo", "push", "Improve error messages for missing config files"),
     ],
 }
+# fmt: on
 
 
 class MockGitHubClient(GitHubClient):
@@ -91,7 +95,16 @@ class MockGitHubClient(GitHubClient):
         runs = []
 
         for run_index, row in enumerate(MOCK_RUNS[repo_name]):
-            file, name, branch, (status, conclusion), minutes_ago, actor, event = row
+            (
+                file,
+                name,
+                branch,
+                (status, conclusion),
+                minutes_ago,
+                actor,
+                event,
+                title,
+            ) = row
             created_at = (now - timedelta(minutes=minutes_ago)).isoformat()
             run_id = 1000 * (repo_index + 1) + run_index
             raw_run = {
@@ -102,7 +115,7 @@ class MockGitHubClient(GitHubClient):
                 "run_started_at": created_at,
                 "head_branch": branch,
                 "head_sha": f"{run_id:040x}",
-                "display_title": f"{name} on {branch}",
+                "display_title": title,
                 "status": status,
                 "conclusion": conclusion,
                 "html_url": f"https://example.com/{repo_name}/actions/runs/{run_id}",

@@ -12,7 +12,7 @@ entity: backend/app/models.py
 The API contract: the latest run of one workflow file on one branch.
 
 ## Why this shape
-Flat and small, so the UI needs no GitHub knowledge.
+Flat and small, so the UI needs no GitHub knowledge. `display_title` is the run's commit or PR title.
 
 ## Shape
 - Backend: `backend/app/models.py:31-47`

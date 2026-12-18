@@ -33,9 +33,17 @@ class WorkflowSummary(BaseModel):
 
     workflow_name: str
     workflow_path: str
+    display_title: str
     repo_name: str
     status: Literal[
-        "running", "waiting", "queued", "succeeded", "failed", "cancelled", "skipped"
+        "running",
+        "waiting",
+        "queued",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "skipped",
+        "unknown",
     ]
     last_run_id: int
     last_run_url: str
