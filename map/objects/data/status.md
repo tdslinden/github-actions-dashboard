@@ -15,7 +15,7 @@ One display state derived from GitHub's `status` + `conclusion`.
 The UI filters, counts and colours on a single value.
 
 ## Shape
-- Mapping: `backend/app/services.py:89-110`
+- Mapping: `_map_status` in `backend/app/services.py`
 - Allowed values, backend (7): `backend/app/models.py:37-39`
 - Union, frontend (7): `frontend/src/types/workflow.ts:1-8`
 - Button order: `frontend/src/components/SummaryBar.tsx:12-20`

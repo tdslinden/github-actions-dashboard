@@ -9,5 +9,6 @@
 | Filtering, search, layout | [dashboard UI](../objects/runtime/dashboard-ui.md) |
 | Error handling or speed | [refresh](../processes/refresh-dashboard.md), [findings](../findings.md) |
 | Ports or hosting | [refresh](../processes/refresh-dashboard.md) steps 2 and 3 |
+| Mock data | [settings](../objects/runtime/settings.md), `../../backend/app/mock_client.py`; mirror new run fields there |
 
 Consumers outside this repo: not yet asked of the owner.

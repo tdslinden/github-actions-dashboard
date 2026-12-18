@@ -15,16 +15,17 @@ Environment configuration, read once at import.
 pydantic-settings fails at startup if a required value is missing.
 
 ## Shape
-- Required: `GITHUB_TOKEN`, `GITHUB_ORG`, `REPOS` (comma-separated). Optional: `RETENTION_DAYS` (7).
-  `backend/app/config.py:4-11`
+- `MOCK_MODE` (false) serves made-up runs from `backend/app/mock_client.py` and never calls GitHub.
+- Required when it is false: `GITHUB_TOKEN`, `GITHUB_ORG`, `REPOS` (comma-separated).
+  Optional: `RETENTION_DAYS` (7). `backend/app/config.py`
 - `.env` is resolved from the working directory, so run the backend from `backend/`.
-- Repo list parsing: `backend/app/config.py:17-19`
+- Repo list parsing: `get_repos_list` in `backend/app/config.py` (mock mode uses `MOCK_RUNS` instead)
 
 ## Connected to
 - **read by:** `GitHubClient`, `WorkflowService`
 
 ## If you change this
-- **Hits:** your local `.env`, `github_client.py:13-14`, `services.py:17,58`.
+- **Hits:** your local `.env`, `GitHubClient`, `WorkflowService`.
 - **Does not hit:** the frontend, which has no env config.
 
 ## See

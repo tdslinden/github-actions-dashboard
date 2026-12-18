@@ -1,5 +1,6 @@
 from typing import List
 from app.github_client import GitHubClient
+from app.mock_client import MOCK_RUNS, MockGitHubClient
 from app.models import WorkflowRun, WorkflowSummary
 from app.config import get_repos_list, settings
 from datetime import datetime, timezone, timedelta
@@ -10,11 +11,15 @@ logger = logging.getLogger(__name__)
 
 class WorkflowService:
     def __init__(self):
-        self.github_client = GitHubClient()
+        if settings.mock_mode:
+            logger.warning("MOCK_MODE is on: serving made-up data, not calling GitHub")
+            self.github_client = MockGitHubClient()
+        else:
+            self.github_client = GitHubClient()
 
     async def get_all_workflows(self) -> List[WorkflowSummary]:
         """Fetch and process workflows for all configured repos"""
-        repos_list = get_repos_list()
+        repos_list = list(MOCK_RUNS) if settings.mock_mode else get_repos_list()
         all_summaries: List[WorkflowSummary] = []
 
         for repo in repos_list:
@@ -92,7 +97,7 @@ class WorkflowService:
             match conclusion:
                 case "success" | "neutral":
                     return "succeeded"
-                case "failure" | "timed_out" | "action_required":
+                case "failure" | "timed_out" | "action_required" | "startup_failure":
                     return "failed"
                 case "cancelled" | "stale":
                     return "cancelled"
