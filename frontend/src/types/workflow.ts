@@ -1,15 +1,10 @@
 export type WorkflowStatus =
-  | 'succeeded'
-  | 'failed'
-  | 'running'
-  | 'queued'
-  | 'cancelled'
-  | 'skipped'
-  | 'waiting';
+  'succeeded' | 'failed' | 'running' | 'queued' | 'cancelled' | 'skipped' | 'waiting' | 'unknown';
 
 export interface WorkflowSummary {
   workflow_name: string;
   workflow_path: string;
+  display_title: string;
   repo_name: string;
   branch: string;
   status: WorkflowStatus;

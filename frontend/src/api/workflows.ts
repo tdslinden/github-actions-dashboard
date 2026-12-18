@@ -1,6 +1,6 @@
 import type { WorkflowSummary } from '../types/workflow';
 
-const API_BASE_URL = 'http://localhost:8000';
+export const API_BASE_URL = 'http://localhost:8000';
 
 export async function fetchWorkflows(): Promise<WorkflowSummary[]> {
   try {

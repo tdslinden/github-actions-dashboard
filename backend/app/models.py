@@ -33,9 +33,17 @@ class WorkflowSummary(BaseModel):
 
     workflow_name: str
     workflow_path: str
+    display_title: str
     repo_name: str
     status: Literal[
-        "running", "waiting", "queued", "succeeded", "failed", "cancelled", "skipped"
+        "running",
+        "waiting",
+        "queued",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "skipped",
+        "unknown",
     ]
     last_run_id: int
     last_run_url: str
@@ -45,3 +53,15 @@ class WorkflowSummary(BaseModel):
     run_attempt: int
     branch: str
     html_url: HttpUrl
+
+
+class Runner(BaseModel):
+    """A self-hosted runner, for the Runners view"""
+
+    id: int
+    name: str
+    status: Literal["idle", "active", "offline"]
+    os: str
+    scope: str  # "org", or the repo a runner is registered to
+    group: str
+    labels: list[str]

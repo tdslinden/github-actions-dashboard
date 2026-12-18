@@ -3,7 +3,7 @@ type: object
 cluster: data
 universe: live
 status: verified
-verified: 2026-12-18 at a658165 (read, not run)
+verified: 2026-12-18 at 5028fab (read; run in mock mode)
 entity: backend/app/services.py
 ---
 
@@ -15,19 +15,19 @@ One display state derived from GitHub's `status` + `conclusion`.
 The UI filters, counts and colours on a single value.
 
 ## Shape
-- Mapping: `_map_status` in `backend/app/services.py`
-- Allowed values, backend (7): `backend/app/models.py:37-39`
-- Union, frontend (7): `frontend/src/types/workflow.ts:1-8`
-- Button order: `frontend/src/components/SummaryBar.tsx:12-20`
-- Colours and icons (7 plus `unknown`): `frontend/src/config/statusStyles.ts:12-121`
-- The mapper can return `unknown`, which the model rejects. See [findings](../../findings.md) 1.
+- Mapping: `_map_status` in `backend/app/services.py`; unmapped values become `unknown`.
+- Allowed values (8): `WorkflowSummary.status` in `backend/app/models.py`
+- Frontend union (8): `frontend/src/types/workflow.ts`
+- Filter groups (All, Failed, In progress, Succeeded, Other): `frontend/src/config/statusGroups.ts`
+- Label, icon, colour classes and stripe: `frontend/src/config/statusStyles.ts`
+- Colour tokens: `frontend/src/index.css` maps each status to a Primer variable
 
 ## Connected to
 - **field of:** [WorkflowSummary](workflow-summary.md)
 
 ## If you change this
-- **Hits:** all five places above.
-- **Does not hit:** grouping or retention.
+- **Hits:** all six places above, and the table in `.interface-design/system.md`.
+- **Does not hit:** grouping by path and branch, retention, or runner status.
 
 ## See
 - Source: `backend/app/services.py`

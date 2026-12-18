@@ -1,6 +1,6 @@
 # Map - where everything in this repo is
 
-A dashboard of the latest GitHub Actions run per workflow and branch.
+A dashboard of the latest GitHub Actions run per workflow and branch, plus runners (mock only).
 FastAPI in `../backend/` (port 8000), React + Vite in `../frontend/` (port 5173).
 The source is the truth; these cards cite it.
 

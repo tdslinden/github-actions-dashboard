@@ -1,55 +1,51 @@
+import { useState } from 'react';
+import { Header } from '@/components/Header';
+import { ViewSwitch, type View } from '@/components/ViewSwitch';
+import type { StatusFilter } from '@/config/statusGroups';
+import { useRunnerData } from '@/hooks/useRunnerData';
 import { useWorkflowData } from '@/hooks/useWorkflowData';
-import { WorkflowGrid } from '@/components/WorkflowGrid';
-import { SummaryBar } from '@/components/SummaryBar';
-import { SearchBar } from '@/components/SearchBar';
-import { LoadingSkeleton } from '@/components/LoadingSkeleton';
-import type { WorkflowStatus } from './types/workflow';
-import { useMemo, useState } from 'react';
-import { Header } from './components/Header';
+import { RunnersView, type RunnerFilter } from '@/views/RunnersView';
+import { WorkflowsView } from '@/views/WorkflowsView';
 
 function App() {
-  const { workflows, loading, error, lastUpdated } = useWorkflowData();
-  const [activeFilter, setActiveFilter] = useState<'all' | WorkflowStatus>('all');
-  const [searchQuery, setSearchQuery] = useState('');
+  const workflowData = useWorkflowData();
+  const runnerData = useRunnerData();
 
-  const filteredWorkflows = useMemo(() => {
-    return workflows.filter((wf) => {
-      const matchesStatus = activeFilter === 'all' || wf.status === activeFilter;
-      const matchesSearch =
-        searchQuery === '' || wf.workflow_name.toLowerCase().includes(searchQuery.toLowerCase());
-      return matchesStatus && matchesSearch;
-    });
-  }, [workflows, activeFilter, searchQuery]);
+  const [view, setView] = useState<View>('workflows');
+  // Search is shared between views; status and scope are kept per view
+  const [search, setSearch] = useState('');
+  const [workflowStatus, setWorkflowStatus] = useState<StatusFilter>('all');
+  const [project, setProject] = useState<string | null>(null);
+  const [runnerStatus, setRunnerStatus] = useState<RunnerFilter>('all');
+  const [group, setGroup] = useState<string | null>(null);
 
-  if (loading)
-    return (
-      <div className="p-8">
-        <Header lastUpdated={lastUpdated} />
-        <div className="flex items-center gap-6 mb-4">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <LoadingSkeleton key={i} />
-          ))}
-        </div>
-      </div>
-    );
-  if (error) return <div className="p-8 text-red-600">Error: {error}</div>;
+  const { lastUpdated, error } = view === 'workflows' ? workflowData : runnerData;
 
   return (
     <div className="p-8">
-      <Header lastUpdated={lastUpdated} />
-      <div className="mb-4">
-        <SummaryBar
-          workflows={workflows}
-          activeFilter={activeFilter}
-          onFilterChange={setActiveFilter}
+      <Header lastUpdated={lastUpdated} hasError={error !== null} />
+      <ViewSwitch value={view} onChange={setView} />
+      {view === 'workflows' ? (
+        <WorkflowsView
+          data={workflowData}
+          status={workflowStatus}
+          onStatusChange={setWorkflowStatus}
+          scope={project}
+          onScopeChange={setProject}
+          search={search}
+          onSearchChange={setSearch}
         />
-      </div>
-      <div className="mb-10">
-        <SearchBar value={searchQuery} onChange={setSearchQuery} />
-      </div>
-      <div>
-        <WorkflowGrid workflows={filteredWorkflows} />
-      </div>
+      ) : (
+        <RunnersView
+          data={runnerData}
+          status={runnerStatus}
+          onStatusChange={setRunnerStatus}
+          scope={group}
+          onScopeChange={setGroup}
+          search={search}
+          onSearchChange={setSearch}
+        />
+      )}
     </div>
   );
 }
