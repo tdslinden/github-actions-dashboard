@@ -1,10 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-light-theme="light" data-dark-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend</title>
+    <title>GitHub Actions Dashboard</title>
+    <script>
+      // Set the theme before first paint; useTheme.ts uses the same key
+      let saved = null;
+      try {
+        saved = localStorage.getItem('theme');
+      } catch {
+        // storage unavailable
+      }
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.colorMode = dark ? 'dark' : 'light';
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,31 +1,34 @@
+import { Search, X } from 'lucide-react';
 import { Input } from './ui/input';
-import { Search } from 'lucide-react';
-import { X } from 'lucide-react';
 
 interface SearchBarProps {
   value: string;
   onChange: (value: string) => void;
+  placeholder: string;
 }
 
-export function SearchBar({ value, onChange }: SearchBarProps) {
+export function SearchBar({ value, onChange, placeholder }: SearchBarProps) {
   return (
-    <div className="relative w-full max-w-sm">
-      <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-white" />
-      {value && (
-        <X
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-white cursor-pointer"
-          size={18}
-          aria-label="Clear search"
-          onClick={() => onChange('')}
-        />
-      )}
+    <div className="relative ml-auto w-full max-w-sm">
+      <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink-muted" />
       <Input
-        className="pl-10 bg-[#181e2a] text-white rounded-xl shadow"
+        className="rounded-full bg-surface px-10 text-ink shadow-none"
         type="text"
-        placeholder="Search..."
+        aria-label={placeholder}
+        placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />
+      {value && (
+        <button
+          type="button"
+          className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-1 text-ink-muted outline-none focus-visible:ring-2 focus-visible:ring-focus"
+          aria-label="Clear search"
+          onClick={() => onChange('')}
+        >
+          <X className="size-4" />
+        </button>
+      )}
     </div>
   );
 }

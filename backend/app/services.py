@@ -79,6 +79,7 @@ class WorkflowService:
         return WorkflowSummary(
             workflow_name=run.name,
             workflow_path=run.workflow_path,
+            display_title=run.display_title,
             repo_name=repo_name,
             branch=run.branch,
             status=self._map_status(run.status, run.conclusion),
